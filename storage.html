@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security camera storage calculator | PlugPilot</title>
+<meta name="description" content="Work out how much space your security cameras need.">
+<link rel="stylesheet" href="style.css"></head><body><nav class="site" aria-label="Main"><strong>PlugPilot</strong><a href="index.html">Product picker</a><a href="storage.html">Video storage</a><a href="battery.html">Battery backup</a></nav><main>
+<h1>How much storage do my cameras need?</h1><p class="dim">Change the numbers to match your setup.</p>
+<section class="panel"><label for="cams">Number of cameras</label><input id="cams" type="number" min="1" max="64" step="1" value="2">
+<label for="rate">Video quality</label><select id="rate"><option value="4096">5MP doorbell (4,096 kbps)</option><option value="6144" selected>4K (6,144 kbps)</option><option value="8192">High-quality 4K (8,192 kbps)</option></select>
+<label for="hours">Hours recorded per day, per camera</label><input id="hours" type="number" min="0.1" max="24" step="any" value="24">
+<label for="days">Days to keep</label><input id="days" type="number" min="1" max="365" step="1" value="7">
+<div aria-live="polite"><p class="answer" id="answer"></p><p id="detail"></p></div></section>
+<h2>Tips</h2><ul><li>For motion-only recording, enter a guess at the total recorded time. One hour a day is a starting point, not a rule.</li>
+<li>Each camera has a maximum card size. Check it before you buy a card.</li><li>If a card is inside the camera, a thief who takes the camera takes the video too. A recorder indoors avoids that.</li></ul>
+<footer><p>Based on video bitrate, with 10% added for spare room. Your camera's settings and the scene change the real number.</p></footer></main>
+<script>
+const $=id=>document.getElementById(id);
+function storageGB(kbps,cams,hours,days){return kbps*hours*3600*cams*days/8/1e6*1.1}
+function size(gb){return gb>=1000?(gb/1000).toFixed(1)+' TB':Math.ceil(gb)+' GB'}
+function update(){const f=['cams','hours','days'].map($);if(f.some(x=>!x.value||!x.checkValidity())){$('answer').textContent='Check the numbers above';$('detail').textContent='';return}
+const [c,h,d]=f.map(x=>+x.value),k=+$('rate').value;$('answer').textContent='About '+size(storageGB(k,c,h,d))+' in total';
+$('detail').textContent='That is about '+size(storageGB(k,1,h,d))+' per camera if each one uses its own card.'}
+document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',update));update();
+</script></body></html>

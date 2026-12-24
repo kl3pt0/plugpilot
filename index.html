@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which security camera or Wi-Fi router do I need? | PlugPilot</title>
+<meta name="description" content="Answer up to three quick questions to find a camera, video doorbell or mesh Wi-Fi system that suits your home.">
+<link rel="stylesheet" href="style.css"></head><body><nav class="site" aria-label="Main"><strong>PlugPilot</strong><a href="index.html">Product picker</a><a href="storage.html">Video storage</a><a href="battery.html">Battery backup</a></nav><main>
+<p class="dim">Find the right tech for your home.</p>
+<h1>Which camera or Wi-Fi system do I need?</h1>
+<p class="dim">Answer up to three quick questions. No email or sign-up needed.</p>
+<section class="panel" id="picker" aria-live="polite"><noscript>The picker needs JavaScript.</noscript></section>
+<h2>Compare everything</h2><div class="wrap"><table><thead><tr><th>Product</th><th>Use</th><th>Power</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><h2>How this works</h2><p>Suggestions are based on the makers' published specs, last checked <span id="checked"></span>. We haven't tested these products ourselves. Only Reolink and TP-Link products are included, so other brands may suit you better. Check the price and details at the store before buying.</p><p>We don't currently earn commissions from the links on this site. If that changes, we'll say so near the top of the page.</p>
+<p>This site doesn't use tracking cookies.</p></footer></main>
+<script src="products.js"></script><script>
+const box=document.getElementById('picker');let path=['start'];
+const el=(tag,text,props={})=>Object.assign(document.createElement(tag),{textContent:text||''},props);
+function link(p,text,cls){return el('a',text,{href:p.url,rel:'sponsored nofollow noopener',className:cls||''})}
+function nav(){const n=el('div','',{className:'nav'});
+  n.append(el('button','Back',{type:'button',onclick:()=>{path.pop();show()}}),el('button','Start over',{type:'button',onclick:()=>{path=['start'];show()}}));return n}
+function show(focus=true){box.replaceChildren();const last=path.at(-1);let h;
+  if(typeof last==='string'){const q=QUESTIONS[last];h=el('h2',q.text,{tabIndex:-1});const c=el('div','',{className:'choices'});
+    q.choices.forEach(o=>c.append(el('button',o.label,{type:'button',onclick:()=>{path.push(o.next||o);show()}})));box.append(h,c)}
+  else{const p=PRODUCTS[last.pick];h=el('h2','Try the '+p.name,{tabIndex:-1});const ul=el('ul');p.specs.forEach(s=>ul.append(el('li',s)));
+    const c=el('p');c.append(el('strong','Before you buy: '),p.catch);
+    box.append(h,el('p','We suggest it because '+last.why+'.'),ul,c,link(p,"See it on the maker's site",'go'))}
+  if(path.length>1)box.append(nav());if(focus)h.focus()}
+Object.values(PRODUCTS).forEach(p=>{const r=el('tr'),t=el('td');t.append(link(p,p.name));r.append(t,el('td',p.use),el('td',p.power));document.getElementById('rows').append(r)});
+document.getElementById('checked').textContent=CHECKED;show(false);
+</script></body></html>
